@@ -6,6 +6,7 @@ This Lambda function processes inmate verification requests.
 
 import json
 import logging
+from datetime import datetime, timezone
 from typing import Dict, Any
 
 # Configure logging
@@ -24,14 +25,28 @@ def lambda_handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:
     Returns:
         A dict containing the response with statusCode and body
     """
-    logger.info(f"Received event: {json.dumps(event)}")
+    # Log only non-sensitive event metadata
+    logger.info(f"Received request - Method: {event.get('httpMethod', 'N/A')}, Path: {event.get('path', 'N/A')}")
     
     try:
         # Extract relevant data from the event
         # This is a placeholder - adjust based on actual requirements
         body = event.get('body', '{}')
         if isinstance(body, str):
-            body = json.loads(body)
+            try:
+                body = json.loads(body)
+            except json.JSONDecodeError as e:
+                logger.error(f"Invalid JSON in request body: {str(e)}")
+                return {
+                    'statusCode': 400,
+                    'headers': {
+                        'Content-Type': 'application/json',
+                        'Access-Control-Allow-Origin': '*'
+                    },
+                    'body': json.dumps({
+                        'message': 'Invalid JSON in request body'
+                    })
+                }
         
         # Process the verification request
         result = process_verification(body)
@@ -60,8 +75,7 @@ def lambda_handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:
                 'Access-Control-Allow-Origin': '*'
             },
             'body': json.dumps({
-                'message': 'Internal server error',
-                'error': str(e)
+                'message': 'Internal server error'
             })
         }
 
@@ -82,6 +96,6 @@ def process_verification(data: Dict[str, Any]) -> Dict[str, Any]:
     
     return {
         'verified': True,
-        'timestamp': None,  # Add timestamp logic as needed
+        'timestamp': datetime.now(timezone.utc).isoformat(),
         'data': data
     }
