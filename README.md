@@ -207,7 +207,7 @@ Processes an inmate verification request.
     "message": "Verification processed successfully",
     "result": {
       "verified": true,
-      "timestamp": null,
+      "timestamp": "2025-12-22T05:26:04.848454+00:00",
       "data": {
         "inmate_id": "12345",
         "first_name": "John",
@@ -218,13 +218,22 @@ Processes an inmate verification request.
 }
 ```
 
+**Response (Invalid JSON):**
+```json
+{
+  "statusCode": 400,
+  "body": {
+    "message": "Invalid JSON in request body"
+  }
+}
+```
+
 **Response (Error):**
 ```json
 {
   "statusCode": 500,
   "body": {
-    "message": "Internal server error",
-    "error": "Error details"
+    "message": "Internal server error"
   }
 }
 ```
