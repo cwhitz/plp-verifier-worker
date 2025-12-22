@@ -1,0 +1,7 @@
+{
+  "inmate_id": "INM12345",
+  "first_name": "John",
+  "last_name": "Doe",
+  "date_of_birth": "1990-01-01",
+  "facility": "County Jail"
+}
