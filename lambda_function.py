@@ -24,7 +24,12 @@ def lambda_handler(event: Dict[str, Any], context: Any) -> Dict[str, Any]:
         Response dictionary with statusCode and body
     """
     logger.info("Processing inmate verification request")
-    logger.info(f"Event: {json.dumps(event)}")
+    # Log only metadata, not full event which may contain sensitive data
+    event_metadata = {
+        'source': event.get('eventSource') or event.get('requestContext', {}).get('stage', 'direct'),
+        'record_count': len(event.get('Records', [])) if 'Records' in event else 1
+    }
+    logger.info(f"Event metadata: {json.dumps(event_metadata)}")
     
     try:
         # Extract request data
