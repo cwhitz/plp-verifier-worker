@@ -1,0 +1,10 @@
+{
+  "body": "{\"inmate_id\": \"12345\", \"first_name\": \"John\", \"last_name\": \"Doe\"}",
+  "httpMethod": "POST",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "path": "/verify",
+  "queryStringParameters": null,
+  "isBase64Encoded": false
+}

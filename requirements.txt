@@ -1,0 +1,3 @@
+# AWS Lambda Python dependencies
+# Core dependencies for Lambda function
+boto3>=1.28.0
