@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  plp-verifier-worker
+  
+  Worker for inmate verification
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+    Runtime: python3.11
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        LOG_LEVEL: INFO
+
+Resources:
+  VerifierWorkerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: lambda_function.lambda_handler
+      Description: Lambda function for processing inmate verification requests
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            Path: /verify
+            Method: post
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        # Add additional policies as needed
+        # - DynamoDBCrudPolicy:
+        #     TableName: !Ref VerificationTable
+      Tags:
+        Application: plp-verifier-worker
+        Environment: !Ref Environment
+
+  # Optional: Add a DynamoDB table for storing verification results
+  # VerificationTable:
+  #   Type: AWS::DynamoDB::Table
+  #   Properties:
+  #     TableName: !Sub ${AWS::StackName}-verifications
+  #     BillingMode: PAY_PER_REQUEST
+  #     AttributeDefinitions:
+  #       - AttributeName: inmate_id
+  #         AttributeType: S
+  #       - AttributeName: timestamp
+  #         AttributeType: S
+  #     KeySchema:
+  #       - AttributeName: inmate_id
+  #         KeyType: HASH
+  #       - AttributeName: timestamp
+  #         KeyType: RANGE
+  #     Tags:
+  #       - Key: Application
+  #         Value: plp-verifier-worker
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+    Description: Environment name
+
+Outputs:
+  VerifierWorkerFunction:
+    Description: Verifier Worker Lambda Function ARN
+    Value: !GetAtt VerifierWorkerFunction.Arn
+  VerifierWorkerFunctionIamRole:
+    Description: IAM Role for Verifier Worker Function
+    Value: !GetAtt VerifierWorkerFunctionRole.Arn
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/verify'
