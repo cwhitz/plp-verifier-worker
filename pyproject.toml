@@ -6,4 +6,11 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "boto3>=1.42.14",
+    "browser-use-sdk>=2.0.12",
+    "datetime>=6.0",
+    "langchain>=1.2.0",
+    "langchain-google-genai>=2.1.12",
+    "langgraph>=0.3.34",
+    "pandas>=2.3.3",
+    "requests>=2.32.5",
 ]

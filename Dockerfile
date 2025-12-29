@@ -1,13 +1,14 @@
 FROM public.ecr.aws/lambda/python:3.11
 
-# Copy requirements.txt
-COPY requirements.txt ${LAMBDA_TASK_ROOT}
+# Install uv
+RUN pip install uv
 
-# Install dependencies
-RUN pip install -r ${LAMBDA_TASK_ROOT}/requirements.txt
+# Copy project files
+COPY pyproject.toml uv.lock* ${LAMBDA_TASK_ROOT}/
+COPY src/ ${LAMBDA_TASK_ROOT}/src/
 
-# Copy the lambda handler
-COPY src/ ${LAMBDA_TASK_ROOT}/
+# Install dependencies with uv
+RUN uv sync --frozen
 
 # Set the CMD to the handler
-CMD ["lambda_handler.handler"]
+CMD ["src.lambda_handler.handler"]
