@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  lambda:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: plp-verifier-worker
+    ports:
+      - "9000:8080"
+    environment:
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ./src:/var/task/src:ro
+      - ./pyproject.toml:/var/task/pyproject.toml:ro
