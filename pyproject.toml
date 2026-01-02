@@ -3,9 +3,9 @@ name = "plp-verifier-worker"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 dependencies = [
-    "boto3>=1.42.14",
+    "numpy==1.26.4",
     "browser-use-sdk>=2.0.12",
     "datetime>=6.0",
     "langchain>=1.2.0",
